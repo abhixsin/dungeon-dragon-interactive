@@ -1,0 +1,63 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --font-sans: "Outfit", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --surface-shell: #f5f5fc;
+  --surface-card: #ffffff;
+  --surface-glass: rgba(250, 250, 255, 0.82);
+  --surface-pill: #ededf2;
+  --text-primary: #040202;
+  --text-muted: #8a8aab;
+  --accent-crimson: #d53831;
+  --accent-purple: #9122ff;
+}
+
+.dark {
+  --surface-shell: #141524;
+  --surface-card: #1c1d30;
+  --surface-glass: rgba(24, 26, 44, 0.78);
+  --surface-pill: #252740;
+  --text-primary: #f6f6ff;
+  --text-muted: #a1a3c7;
+  --accent-crimson: #ef4b44;
+  --accent-purple: #b062ff;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: hidden;
+  }
+}
+
+/* Custom subtle shimmer animation for badges & promo pills */
+@keyframes shimmer-sweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer-sweep 3.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-shimmer {
+    animation: none;
+  }
+}
